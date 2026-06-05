@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joshua Mendoza — GHL Expert & AI Automation Specialist</title>
+<link rel="icon" href="./images/favicon.png" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/EPIPQ3sZyEaTD9AXWXpNatRNYA.woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/p1xtRpMnQqT49E3ruloagNZA.woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/GCNg0zn2SGY4j9o7EOyAXQwNPds.woff2");font-weight:400;font-display:swap;}
+
+:root{
+  --c:#00c4b8;--m:#d4006a;--p:#6b2aef;
+  --grad:linear-gradient(135deg,var(--c) 0%,var(--p) 50%,var(--m) 100%);
+  --bg:#f5f5f7;--surface:#ffffff;--surface2:#f0f0f5;
+  --ink:#111118;--ink2:#444455;--ink3:#888899;--line:#e2e2ea;
+  --fh:'Clash Display',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace;
+  --max:1200px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);overflow-x:hidden;}
+
+.container{max-width:var(--max);margin:0 auto;width:100%;padding:0 48px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);height:68px;}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo-text{font-family:var(--fh);font-size:22px;font-weight:700;text-decoration:none;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+nav ul{list-style:none;display:flex;}
+nav ul li a{display:flex;align-items:center;padding:0 14px;height:68px;color:var(--ink2);text-decoration:none;font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:0.03em;transition:color 0.2s;}
+nav ul li a:hover,nav ul li a.active{color:var(--p);}
+.logo-wrap img{height:150px;width:auto;object-fit:contain;display:block;}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:var(--grad);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;text-decoration:none;border:none;cursor:pointer;position:relative;overflow:hidden;}
+.nav-cta::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.35) 50%,transparent 100%);transform:skewX(-20deg);}
+.nav-cta:hover::after{left:150%;transition:left 0.55s ease;}
+
+/* BTNS */
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--grad);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;text-decoration:none;border:none;cursor:pointer;position:relative;overflow:hidden;}
+.btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent 0%,rgba(255,255,255,0.35) 50%,transparent 100%);transform:skewX(-20deg);}
+.btn-primary:hover{opacity:0.92;transform:translateY(-1px);}
+.btn-primary:hover::after{left:150%;transition:left 0.55s ease;}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:transparent;border:1.5px solid var(--line);color:var(--ink2);font-family:var(--fb);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--p);color:var(--p);}
+
+/* HERO */
+.hero{background:var(--surface);border-bottom:1px solid var(--line);padding:120px 0 80px;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:0.5;}
+.hero-inner{max-width:var(--max);margin:0 auto;padding:0 48px;display:flex;gap:64px;align-items:center;}
+.hero-left{flex:1;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(107,42,239,0.07);border:1px solid rgba(107,42,239,0.2);padding:6px 16px;margin-bottom:28px;font-family:var(--fm);font-size:11px;font-weight:700;color:var(--p);letter-spacing:0.14em;text-transform:uppercase;}
+.badge-dot{width:6px;height:6px;border-radius:50%;background:var(--p);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.4;transform:scale(1.6)}}
+.hero h1{font-family:var(--fh);font-weight:700;font-size:clamp(46px,6vw,82px);letter-spacing:-0.03em;line-height:1.0;text-transform:uppercase;color:var(--ink);margin-bottom:22px;}
+.hero h1 .grad-t{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-family:var(--fm);font-size:14px;color:var(--ink3);line-height:1.7;max-width:480px;margin-bottom:36px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-right{flex-shrink:0;width:380px;height:380px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1;}
+
+/* AI NEURAL ANIMATION */
+.neural-wrap{position:relative;width:360px;height:360px;}
+canvas#neural{position:absolute;inset:0;width:100%;height:100%;}
+.neural-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:100px;height:100px;background:#fff;border-radius:16px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 40px rgba(107,42,239,0.18);}
+.hero-logo-glow{width:80px;height:auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(0,196,184,0.9)) drop-shadow(0 0 28px rgba(107,42,239,0.7));animation:logoPulse 3s ease-in-out infinite;}
+@keyframes logoPulse{0%,100%{filter:drop-shadow(0 0 14px rgba(0,196,184,0.9)) drop-shadow(0 0 28px rgba(107,42,239,0.7));}50%{filter:drop-shadow(0 0 24px rgba(0,196,184,1)) drop-shadow(0 0 48px rgba(212,0,106,0.9));}}
+
+/* STATS */
+.stats-strip{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stats-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-cell{padding:36px 24px;text-align:center;border-right:1px solid var(--line);}
+.stat-cell:last-child{border-right:none;}
+.stat-n{font-family:var(--fh);font-size:46px;font-weight:700;letter-spacing:-0.02em;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-family:var(--fm);font-size:11px;color:var(--ink3);margin-top:5px;letter-spacing:0.08em;text-transform:uppercase;}
+
+/* TICKER */
+.ticker{border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;background:var(--bg);}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 28s linear infinite;}
+.ticker-inner span{font-family:var(--fm);font-size:12px;color:var(--ink3);padding:0 24px;border-right:1px solid var(--line);letter-spacing:0.1em;text-transform:uppercase;}
+.ticker-inner span.hl{font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SECTION COMMON */
+.s-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:10px;}
+.s-label::before{content:'';display:block;width:18px;height:2px;background:var(--grad);}
+h2.sh{font-family:var(--fh);font-weight:700;font-size:clamp(36px,4.5vw,56px);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.0;color:var(--ink);margin-bottom:14px;}
+h2.sh .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.sec-p{font-family:var(--fm);font-size:14px;color:var(--ink3);line-height:1.7;max-width:500px;margin-bottom:48px;}
+
+/* SKILLS GRID */
+.skills-sec{background:var(--surface);padding:80px 0;}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line);}
+.sk{padding:36px 28px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:background 0.2s;position:relative;overflow:hidden;background:var(--surface);}
+.sk:hover{background:var(--bg);}
+.sk::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--grad);transform:scaleX(0);transform-origin:left;transition:transform 0.35s;}
+.sk:hover::after{transform:scaleX(1);}
+.sk-num{font-family:var(--fm);font-size:11px;color:var(--ink3);margin-bottom:16px;letter-spacing:0.1em;}
+.sk-icon{width:40px;height:40px;margin-bottom:14px;}
+.sk h3{font-family:var(--fh);font-size:20px;font-weight:700;text-transform:uppercase;margin-bottom:8px;color:var(--ink);}
+.sk p{font-size:13px;color:var(--ink2);line-height:1.65;}
+.sk-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px;}
+.sk-tag{font-family:var(--fm);font-size:10px;padding:2px 8px;border:1px solid;letter-spacing:0.06em;}
+.sk-tag-c{color:var(--c);border-color:rgba(0,196,184,0.35);}
+.sk-tag-p{color:var(--p);border-color:rgba(107,42,239,0.3);}
+.sk-tag-m{color:var(--m);border-color:rgba(212,0,106,0.3);}
+
+/* EXPERIENCE */
+.exp-sec{background:var(--bg);padding:80px 0;}
+.exp-list{margin-top:48px;border-top:1px solid var(--line);}
+.exp-row{display:grid;grid-template-columns:60px 1fr 1.4fr auto;align-items:start;border-bottom:1px solid var(--line);padding:28px 0;transition:background 0.2s;}
+.exp-row:hover{background:var(--surface);padding-left:12px;padding-right:12px;margin:0 -12px;}
+.exp-n{font-family:var(--fm);font-size:12px;color:var(--ink3);padding-top:4px;}
+.exp-nm{font-family:var(--fh);font-size:clamp(16px,1.8vw,24px);font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:4px;}
+.exp-co{font-family:var(--fm);font-size:11px;color:var(--p);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px;}
+.exp-ds{font-size:13px;color:var(--ink2);line-height:1.6;padding-right:20px;}
+.exp-date{font-family:var(--fm);font-size:11px;color:var(--ink3);letter-spacing:0.06em;white-space:nowrap;padding-top:4px;}
+
+/* AI AGENT HIGHLIGHT ROW */
+.exp-row.featured-row{background:linear-gradient(135deg,rgba(107,42,239,0.04) 0%,rgba(0,196,184,0.04) 100%);position:relative;}
+.exp-row.featured-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--grad);}
+.exp-row.featured-row:hover{background:linear-gradient(135deg,rgba(107,42,239,0.07) 0%,rgba(0,196,184,0.07) 100%);}
+
+/* SOCIAL AGENT SECTION */
+.agent-sec{background:var(--ink);padding:80px 0;}
+.agent-inner{max-width:var(--max);margin:0 auto;padding:0 48px;}
+.agent-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;margin-top:48px;}
+.agent-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:10px;}
+.agent-label::before{content:'';display:block;width:18px;height:2px;background:var(--grad);}
+.agent-title{font-family:var(--fh);font-weight:700;font-size:clamp(32px,4vw,48px);text-transform:uppercase;letter-spacing:-0.02em;color:#fff;margin-bottom:14px;line-height:1.05;}
+.agent-title .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.agent-desc{font-family:var(--fm);font-size:13px;color:rgba(255,255,255,0.55);line-height:1.75;margin-bottom:24px;}
+.agent-stack{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px;}
+.agent-tag{font-family:var(--fm);font-size:10px;padding:4px 10px;border:1px solid rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);letter-spacing:0.08em;text-transform:uppercase;transition:border-color 0.2s,color 0.2s;}
+.agent-tag:hover{border-color:var(--c);color:var(--c);}
+.agent-tag-special{border-color:rgba(107,42,239,0.4);color:var(--p);}
+.agent-flow{display:flex;flex-direction:column;gap:12px;}
+.agent-step{display:flex;align-items:flex-start;gap:14px;padding:16px 20px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);transition:background 0.2s;}
+.agent-step:hover{background:rgba(255,255,255,0.07);}
+.agent-step-num{font-family:var(--fm);font-size:10px;font-weight:700;color:var(--p);letter-spacing:0.1em;flex-shrink:0;padding-top:1px;}
+.agent-step-text{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.55;}
+.agent-step-text strong{color:#fff;font-weight:600;}
+.socials-grid-wrap{margin-top:40px;border-top:1px solid rgba(255,255,255,0.08);padding-top:32px;}
+.socials-grid-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:20px;}
+.socials-img{width:100%;border:1px solid rgba(255,255,255,0.08);border-radius:8px;display:block;}
+.claude-badge{display:flex;align-items:center;gap:12px;margin-bottom:20px;padding:14px 18px;background:rgba(255,255,255,0.04);border:1px solid rgba(107,42,239,0.3);}
+.claude-badge img{width:32px;height:32px;object-fit:contain;}
+.claude-badge-text{font-family:var(--fm);font-size:11px;color:rgba(255,255,255,0.55);line-height:1.5;}
+.claude-badge-text strong{color:#fff;}
+
+/* PROJECT */
+.project-sec{background:var(--surface);padding:80px 0;}
+.proj-card{border:1px solid var(--line);padding:44px;position:relative;overflow:hidden;margin-top:48px;background:var(--surface);}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--grad);}
+.proj-card-inner{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;}
+.proj-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(107,42,239,0.07);border:1px solid rgba(107,42,239,0.2);padding:4px 12px;margin-bottom:16px;font-family:var(--fm);font-size:10px;font-weight:700;color:var(--p);letter-spacing:0.14em;text-transform:uppercase;}
+.proj-card h3{font-family:var(--fh);font-size:32px;font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:16px;line-height:1.05;}
+.proj-card h3 .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.proj-card p{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:20px;}
+.flow-steps{display:flex;flex-direction:column;gap:12px;margin-top:8px;}
+.flow-step{display:flex;align-items:flex-start;gap:14px;padding:14px 16px;background:var(--surface2);border:1px solid var(--line);}
+.flow-step-num{font-family:var(--fm);font-size:10px;font-weight:700;color:var(--p);letter-spacing:0.1em;flex-shrink:0;padding-top:1px;}
+.flow-step-text{font-size:13px;color:var(--ink2);line-height:1.55;}
+.flow-step-text strong{color:var(--ink);font-weight:600;}
+.proj-link{display:inline-flex;align-items:center;gap:8px;font-family:var(--fm);font-size:11px;color:var(--p);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;border-bottom:1px solid rgba(107,42,239,0.3);padding-bottom:2px;margin-top:20px;transition:border-color 0.2s;}
+.proj-link:hover{border-color:var(--p);}
+
+/* ADS HIGHLIGHT */
+.ads-highlight{background:rgba(107,42,239,0.04);border:1px solid rgba(107,42,239,0.15);padding:16px 20px;margin-top:16px;}
+.ads-highlight-title{font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--p);margin-bottom:8px;}
+.ads-highlight p{font-size:13px;color:var(--ink2);line-height:1.6;}
+.ads-tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;}
+
+/* ABOUT */
+.about-sec{background:var(--bg);padding:80px 0;}
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:start;margin-top:48px;}
+.mission-bar{background:var(--surface);border:1px solid var(--line);padding:32px 36px;display:flex;align-items:flex-start;gap:20px;margin-bottom:28px;}
+.mission-bar h3{font-family:var(--fh);font-size:18px;font-weight:700;text-transform:uppercase;margin-bottom:8px;}
+.mission-bar p{font-size:14px;color:var(--ink2);line-height:1.7;}
+.about-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;}
+.about-tag{font-family:var(--fm);font-size:11px;padding:5px 12px;border:1px solid var(--line);color:var(--ink3);letter-spacing:0.06em;text-transform:uppercase;}
+.cert-list{display:flex;flex-direction:column;gap:12px;}
+.cert-item{display:flex;align-items:center;gap:14px;padding:16px 20px;background:var(--surface);border:1px solid var(--line);}
+.cert-icon{width:32px;height:32px;background:var(--grad);display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cert-icon svg{width:16px;height:16px;color:#fff;}
+.cert-title{font-family:var(--fh);font-size:15px;font-weight:700;text-transform:uppercase;color:var(--ink);}
+.cert-sub{font-family:var(--fm);font-size:11px;color:var(--ink3);letter-spacing:0.06em;}
+
+/* PORTFOLIO */
+.portfolio-sec{background:var(--surface);padding:80px 0;}
+.port-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px;}
+.port-card{background:var(--surface);overflow:hidden;cursor:pointer;position:relative;transition:background 0.2s;}
+.port-card:hover{background:var(--bg);}
+.port-thumb{width:100%;height:200px;object-fit:cover;object-position:top;display:block;border-bottom:1px solid var(--line);background:var(--surface2);}
+.port-info{padding:20px 24px;}
+.port-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px;}
+.port-tag{font-family:var(--fm);font-size:9px;padding:2px 7px;background:rgba(107,42,239,0.07);border:1px solid rgba(107,42,239,0.2);color:var(--p);letter-spacing:0.06em;}
+.port-name{font-family:var(--fh);font-size:18px;font-weight:700;text-transform:uppercase;color:var(--ink);margin-bottom:6px;}
+.port-ds{font-size:12px;color:var(--ink3);line-height:1.5;}
+.port-link{display:inline-flex;align-items:center;gap:6px;font-family:var(--fm);font-size:10px;color:var(--p);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;margin-top:10px;border-bottom:1px solid rgba(107,42,239,0.25);padding-bottom:1px;}
+.port-link:hover{border-color:var(--p);}
+
+/* CTA */
+.cta-sec{padding:100px 0;text-align:center;background:var(--surface);border-top:1px solid var(--line);}
+.cta-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-label::before,.cta-label::after{content:'';display:block;width:20px;height:2px;background:var(--grad);}
+.cta-sec h2{font-family:var(--fh);font-size:clamp(40px,5.5vw,68px);font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.0;color:var(--ink);margin-bottom:16px;}
+.cta-sec h2 .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-sec p{font-family:var(--fm);font-size:15px;color:var(--ink3);max-width:480px;margin:0 auto 32px;line-height:1.65;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:56px 0 32px;}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 48px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:40px;}
+footer{background:var(--ink);padding:56px 0 28px;}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 48px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.f-brand{}
+.f-logo{margin-bottom:10px;}
+.f-logo img{height:70px;width:auto;display:block;filter:brightness(0) invert(1);opacity:0.75;}
+.f-tagline{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;max-width:260px;margin-bottom:14px;}
+.soc-row{display:flex;gap:8px;}
+.soc{width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);text-decoration:none;transition:border-color 0.2s,color 0.2s;flex-shrink:0;}
+.soc:hover{border-color:var(--c);color:var(--c);}
+.soc svg{width:14px;height:14px;}
+footer h4{font-family:var(--fm);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:14px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+footer ul a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;transition:color 0.2s;}
+footer ul a:hover{color:#fff;}
+.f-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:18px;display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.06em;}
+@media(max-width:1100px){.footer-inner{padding:0 24px;}.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){.footer-top{grid-template-columns:1fr;}.f-bottom{flex-direction:column;gap:10px;text-align:center;}}
+
+/* FADE IN */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade-in.vis{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .nav-inner,.hero-inner,.container,.footer-inner,.agent-inner{padding:0 24px;}
+  .hero-inner{flex-direction:column;gap:40px;}
+  .hero-right{width:280px;height:280px;}
+  .neural-wrap{width:260px;height:260px;}
+  .stats-inner{grid-template-columns:1fr 1fr;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+  .exp-row{grid-template-columns:1fr auto;}
+  .exp-n,.exp-ds{display:none;}
+  .proj-card-inner{grid-template-columns:1fr;}
+  .about-grid{grid-template-columns:1fr;}
+  .port-grid{grid-template-columns:1fr 1fr;}
+  .agent-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  nav ul{display:none;}
+  .nav-inner{padding:0 16px;}
+  .hero{padding:90px 0 48px;}
+  .skills-grid{grid-template-columns:1fr;}
+  .port-grid{grid-template-columns:1fr;}
+  .f-bottom{flex-direction:column;gap:8px;}
+  .hero-right{display:none;}
+  .lb-nav.prev{left:-14px;}
+  .lb-nav.next{right:-14px;}
+}
+
+/* ── LIGHTBOX ── */
+.lb-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:24px;opacity:0;pointer-events:none;background:rgba(0,0,0,0);transition:opacity 0.4s cubic-bezier(.4,0,.2,1),background 0.4s;}
+.lb-overlay.open{opacity:1;pointer-events:all;background:rgba(8,8,20,0.92);}
+.lb-box{position:relative;max-width:90vw;max-height:88vh;transform:scale(0.82) translateY(32px);opacity:0;transition:transform 0.5s cubic-bezier(.34,1.46,.64,1),opacity 0.38s ease;}
+.lb-overlay.open .lb-box{transform:scale(1) translateY(0);opacity:1;}
+.lb-img{display:block;max-width:100%;max-height:80vh;object-fit:contain;border:1px solid rgba(255,255,255,0.1);box-shadow:0 48px 140px rgba(0,0,0,0.8),0 0 0 1px rgba(107,42,239,0.2);}
+.lb-close{position:absolute;top:-48px;right:0;width:36px;height:36px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#fff;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,transform 0.3s,border-color 0.2s;}
+.lb-close:hover{background:rgba(212,0,106,0.3);border-color:rgba(212,0,106,0.6);transform:rotate(90deg);}
+.lb-caption{position:absolute;bottom:-38px;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:0.1em;text-transform:uppercase;}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.14);color:#fff;font-size:22px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background 0.2s,border-color 0.2s,transform 0.15s;}
+.lb-nav:hover{background:rgba(107,42,239,0.3);border-color:rgba(107,42,239,0.5);}
+.lb-nav.prev{left:-62px;}
+.lb-nav.next{right:-62px;}
+.lb-nav:active{transform:translateY(-50%) scale(0.9);}
+.lb-thumb{cursor:zoom-in;position:relative;display:block;overflow:hidden;}
+.lb-thumb img{transition:transform 0.35s cubic-bezier(.34,1.36,.64,1),filter 0.3s;}
+.lb-thumb:hover img{transform:scale(1.06);filter:brightness(1.1);}
+.lb-thumb::after{content:'⤢';position:absolute;bottom:8px;right:8px;background:linear-gradient(135deg,#00c4b8,#6b2aef);color:#fff;font-size:12px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.25s,transform 0.25s;transform:scale(0.7);}
+.lb-thumb:hover::after{opacity:1;transform:scale(1);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap"><img src="./images/final-nb-logo.png" alt="NexSale" style="height:150px;width:auto;object-fit:contain;display:block;"/></div>
+    <ul>
+      <li><a href="index.html" class="active">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Hire Me &rarr;</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-left fade-in">
+      <div class="hero-badge"><span class="badge-dot"></span>GHL Expert &amp; AI Automation Specialist</div>
+      <h1>Build Systems<br>That <span class="grad-t">Generate</span><br>Revenue.</h1>
+      <p class="hero-sub">I design high-converting websites, scalable ad systems, and automated workflows using GoHighLevel, AI, and custom integrations — turning traffic into qualified leads and paying clients.</p>
+      <div class="hero-btns">
+        <a href="portfolio.html" class="btn-primary">View My Work &rarr;</a>
+        <a href="contact.html" class="btn-ghost">Start a Project</a>
+      </div>
+    </div>
+    <div class="hero-right fade-in">
+      <div class="neural-wrap">
+        <canvas id="neural"></canvas>
+        <canvas id="elec-hero" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;"></canvas>
+        <div class="neural-center">
+          <img src="./images/final-nb-logo.png" alt="NexSale" class="hero-logo-glow"/>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip fade-in">
+  <div class="stats-inner">
+    <div class="stat-cell"><div class="stat-n">3+</div><div class="stat-l">Years Experience</div></div>
+    <div class="stat-cell"><div class="stat-n">30+</div><div class="stat-l">Projects Built</div></div>
+    <div class="stat-cell"><div class="stat-n">10+</div><div class="stat-l">Industries Served</div></div>
+    <div class="stat-cell"><div class="stat-n">24/7</div><div class="stat-l">Systems I Build</div></div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>GoHighLevel Expert</span><span class="hl">&rarr; AI Automation</span>
+    <span>Meta Ads Management</span><span class="hl">&rarr; Zapier &amp; Make</span>
+    <span>Web Development</span><span class="hl">&rarr; CRM Automation</span>
+    <span>Funnel Building</span><span class="hl">&rarr; Lead Generation</span>
+    <span>SEO &amp; Rank-and-Rent</span><span class="hl">&rarr; Webhook Integration</span>
+    <span>Social Media AI Agent</span><span class="hl">&rarr; Claude Code</span>
+    <span>GoHighLevel Expert</span><span class="hl">&rarr; AI Automation</span>
+    <span>Meta Ads Management</span><span class="hl">&rarr; Zapier &amp; Make</span>
+    <span>Web Development</span><span class="hl">&rarr; CRM Automation</span>
+    <span>Funnel Building</span><span class="hl">&rarr; Lead Generation</span>
+    <span>SEO &amp; Rank-and-Rent</span><span class="hl">&rarr; Webhook Integration</span>
+    <span>Social Media AI Agent</span><span class="hl">&rarr; Claude Code</span>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<div class="skills-sec fade-in">
+  <div class="container">
+    <div class="s-label">What I Do</div>
+    <h2 class="sh">Skills &amp; <span class="acc">Expertise</span></h2>
+    <p class="sec-p">Full-stack automation specialist combining web development, AI, and marketing systems to build complete revenue engines.</p>
+    <div class="skills-grid">
+      <div class="sk">
+        <div class="sk-num">01 / DEV</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g1" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><rect x="4" y="8" width="36" height="28" rx="3" stroke="url(#g1)" stroke-width="2"/><path d="M14 18l-5 4 5 4M30 18l5 4-5 4M24 14l-4 16" stroke="url(#g1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Web Development</h3>
+        <p>Full-stack web dev with HTML/CSS/JS plus GoHighLevel custom development. Built sites for HVAC, coaching, roofing, and e-commerce clients.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-c">GHL</span><span class="sk-tag sk-tag-p">HTML/CSS/JS</span><span class="sk-tag sk-tag-m">GitHub</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-num">02 / AUTO</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g2" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><circle cx="22" cy="22" r="10" stroke="url(#g2)" stroke-width="2"/><path d="M22 6v4M22 34v4M6 22h4M34 22h4M10.1 10.1l2.8 2.8M31.1 31.1l2.8 2.8M31.1 10.1l-2.8 2.8M10.1 31.1l2.8 2.8" stroke="url(#g2)" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>AI Automation</h3>
+        <p>Build intelligent automation workflows using GHL, Zapier, Make, and custom API integrations. Experience with AI agents, Claude Code, and the Appointwise platform.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-c">Zapier</span><span class="sk-tag sk-tag-p">Make</span><span class="sk-tag sk-tag-m">Claude Code</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-num">03 / ADS</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g3" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><path d="M6 34L16 20l8 6 10-14" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 12h-8M34 12v8" stroke="url(#g3)" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h3>Meta &amp; Google Ads</h3>
+        <p>Manage Meta and Google Ads campaigns end-to-end — from audience targeting and creative strategy (video &amp; image ads) to funnel setup and CRM pipeline management.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-m">Meta Ads</span><span class="sk-tag sk-tag-c">Google Ads</span><span class="sk-tag sk-tag-p">Video Ads</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-num">04 / CRM</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g4" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><rect x="6" y="6" width="32" height="32" rx="4" stroke="url(#g4)" stroke-width="2"/><path d="M14 17h16M14 22h16M14 27h10" stroke="url(#g4)" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="27" r="4" stroke="url(#g4)" stroke-width="2"/></svg>
+        <h3>GHL &amp; CRM Systems</h3>
+        <p>Expert in GHL sub-account onboarding with snapshots, A2P registration, pipeline strategy, and complex workflow automation for client management.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-p">GHL Expert</span><span class="sk-tag sk-tag-c">A2P</span><span class="sk-tag sk-tag-m">Pipelines</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-num">05 / INT</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g5" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><path d="M22 8l12 7v14l-12 7L10 29V15L22 8z" stroke="url(#g5)" stroke-width="2"/><path d="M22 8v30M10 15l12 7 12-7" stroke="url(#g5)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <h3>Webhooks &amp; APIs</h3>
+        <p>Build inbound/outbound webhooks, custom API integrations (EmailJS, Google, etc.), and complex data pipelines between platforms.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-c">Webhooks</span><span class="sk-tag sk-tag-p">REST APIs</span><span class="sk-tag sk-tag-m">EmailJS</span></div>
+      </div>
+      <div class="sk">
+        <div class="sk-num">06 / SEO</div>
+        <svg class="sk-icon" viewBox="0 0 44 44" fill="none"><defs><linearGradient id="g6" x1="0" y1="0" x2="44" y2="44" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><circle cx="20" cy="20" r="12" stroke="url(#g6)" stroke-width="2"/><path d="M30 30l8 8" stroke="url(#g6)" stroke-width="2.5" stroke-linecap="round"/><path d="M17 16h6M17 20h6M17 24h4" stroke="url(#g6)" stroke-width="2" stroke-linecap="round"/></svg>
+        <h3>SEO &amp; Rank-and-Rent</h3>
+        <p>Build SEO-optimized lead gen properties and rank-and-rent sites. Drive organic traffic through technical SEO and content strategy.</p>
+        <div class="sk-tags"><span class="sk-tag sk-tag-m">SEO</span><span class="sk-tag sk-tag-c">Rank &amp; Rent</span><span class="sk-tag sk-tag-p">Local SEO</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<div class="exp-sec fade-in">
+  <div class="container">
+    <div class="s-label">Experience</div>
+    <h2 class="sh">Industries <span class="acc">Served</span></h2>
+    <div class="exp-list">
+      <div class="exp-row"><span class="exp-n">01</span><div class="exp-title-wrap"><div class="exp-nm">HVAC / Home Services</div><div class="exp-co">GHL Expert &bull; AI Automation &bull; Zapier</div></div><div class="exp-ds">Automated lead management, follow-up workflows, and customer communication for HVAC companies. Built end-to-end GHL systems reducing manual work by 80%.</div><span class="exp-date">2022 – 2024</span></div>
+      <div class="exp-row"><span class="exp-n">02</span><div class="exp-title-wrap"><div class="exp-nm">Business Coaching</div><div class="exp-co">Peak Flow Air &bull; GHL Dev &bull; Ads Specialist</div></div><div class="exp-ds">Managed full Meta &amp; Google Ads campaigns, built automation systems, funnels, and lead generation strategies for business coaching clients. Created video and image ad creatives using AI-powered tools.</div><span class="exp-date">2023 – 2024</span></div>
+      <div class="exp-row"><span class="exp-n">03</span><div class="exp-title-wrap"><div class="exp-nm">Digital Marketing / Rank-and-Rent</div><div class="exp-co">Pinnacle Energy Partners Inc.</div></div><div class="exp-ds">Built SEO-optimized websites and lead generation properties for rank-and-rent businesses. Drove organic traffic through technical SEO strategies.</div><span class="exp-date">2023 – 2024</span></div>
+      <div class="exp-row"><span class="exp-n">04</span><div class="exp-title-wrap"><div class="exp-nm">Education / Training</div><div class="exp-co">Thumber Academy &bull; GHL Web Dev</div></div><div class="exp-ds">Developed GHL website, lead capture system, and workflow automation for inquiry management. Stack: GoHighLevel, CSS, TypeForm, Zapier.</div><span class="exp-date">2023</span></div>
+      <div class="exp-row"><span class="exp-n">05</span><div class="exp-title-wrap"><div class="exp-nm">Tech / Software</div><div class="exp-co">Glazene Company &bull; Web Dev &bull; Software Engineer</div></div><div class="exp-ds">GHL automations, EmailJS integrations, and front-end development. Built complex webhook systems and API integrations.</div><span class="exp-date">2024</span></div>
+      <div class="exp-row"><span class="exp-n">06</span><div class="exp-title-wrap"><div class="exp-nm">NexSale Digital Marketing</div><div class="exp-co">AI Agency &bull; Antipolo City, PH</div></div><div class="exp-ds">Co-founded AI-powered digital marketing agency serving 500+ clients. Architecting end-to-end lead generation, automation systems, and ad campaigns with Google &amp; Meta.</div><span class="exp-date">2025 – Present</span></div>
+      <div class="exp-row"><span class="exp-n">07</span><div class="exp-title-wrap"><div class="exp-nm">Regas Media</div><div class="exp-co">GHL Onboarding &bull; AI Chatbot &bull; Zapier Integration</div></div><div class="exp-ds">Client onboarding and sub-account setup with snapshots, connecting AI chatbots via Appointwise, and building Zapier integrations for automated workflows.</div><span class="exp-date">2026 – Present</span></div>
+      <div class="exp-row featured-row"><span class="exp-n">08</span><div class="exp-title-wrap"><div class="exp-nm">AI Social Media Agent</div><div class="exp-co">Claude Code &bull; VS Code &bull; Multi-Platform Automation</div></div><div class="exp-ds">Built a fully autonomous social media agent using Claude Code in VS Code. Performs deep research via Genspark &amp; Gemini, generates visuals with Fal.ai &amp; Nanobanana, then publishes AI-written posts across every major platform in 1 click — powered by Blotato, Postiz, Anthropic, and Gemini APIs.</div><span class="exp-date">2026</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI SOCIAL MEDIA AGENT SECTION -->
+<div class="agent-sec fade-in">
+  <div class="agent-inner">
+    <div class="agent-label">AI Agent Build</div>
+    <div class="agent-title">Social Media <span class="acc">AI Agent</span></div>
+    <div class="agent-grid">
+      <div>
+        <p class="agent-desc">Built an autonomous social media agent using <strong style="color:#fff;">Claude Code in VS Code</strong> — a system that performs deep research, generates scroll-stopping visuals, and publishes to every major social platform in a single click. No manual work. No scheduling. Just results.</p>
+        <div class="claude-badge">
+          <img src="./images/claudecode-color.png" alt="Claude Code" onerror="this.style.display='none'"/>
+          <div class="claude-badge-text"><strong>Built with Claude Code</strong><br/>Agentic AI coding in VS Code — the engine behind the automation.</div>
+        </div>
+        <div class="agent-stack">
+          <span class="agent-tag agent-tag-special">Claude Code</span>
+          <span class="agent-tag agent-tag-special">Anthropic API</span>
+          <span class="agent-tag">Blotato</span>
+          <span class="agent-tag">Postiz</span>
+          <span class="agent-tag">Genspark</span>
+          <span class="agent-tag">Fal.ai</span>
+          <span class="agent-tag">Gemini</span>
+          <span class="agent-tag">Nanobanana</span>
+          <span class="agent-tag">VS Code</span>
+        </div>
+      </div>
+      <div>
+        <div class="agent-flow">
+          <div class="agent-step"><span class="agent-step-num">01</span><div class="agent-step-text"><strong>Deep Research</strong> — Agent uses Genspark &amp; Gemini to research trending topics, niche insights, and high-performing content angles automatically.</div></div>
+          <div class="agent-step"><span class="agent-step-num">02</span><div class="agent-step-text"><strong>AI Content Generation</strong> — Anthropic API writes platform-optimized copy tailored to each social media channel's tone and format.</div></div>
+          <div class="agent-step"><span class="agent-step-num">03</span><div class="agent-step-text"><strong>Visual Creation</strong> — Fal.ai and Nanobanana generate unique images and video ad creatives — no stock photos, no manual design work.</div></div>
+          <div class="agent-step"><span class="agent-step-num">04</span><div class="agent-step-text"><strong>1-Click Publishing</strong> — Blotato and Postiz push polished posts to every platform simultaneously — Facebook, Instagram, LinkedIn, TikTok, X, YouTube, and more.</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="socials-grid-wrap">
+      <div class="socials-grid-label">Publishes to every major platform — all at once</div>
+      <img src="./images/socials-grid.png" alt="Social Media Platforms" class="socials-img" onerror="this.style.display='none'"/>
+    </div>
+  </div>
+</div>
+
+<!-- COMPLEX PROJECT -->
+<div class="project-sec fade-in">
+  <div class="container">
+    <div class="s-label">Complex Project</div>
+    <h2 class="sh">North City <span class="acc">Roofing</span></h2>
+    <p class="sec-p" style="margin-bottom:32px;">End-to-end inbound lead automation system — custom HTML form, webhook architecture, CRM pipeline strategy, GHL workflow automation, plus full Google &amp; Meta Ads management with custom video and image creatives.</p>
+    <div class="proj-card">
+      <div class="proj-card-inner">
+        <div>
+          <div class="proj-badge">&#10022; FEATURED BUILD</div>
+          <h3>End-to-End <span class="acc">Roofing<br>Lead System</span></h3>
+          <p>Built a complete inbound lead automation system for North City Roofing — from custom HTML form to full GHL pipeline management with intelligent data routing via webhooks.</p>
+          <p>This project demonstrates complex webhook architecture: form data triggers inbound webhooks that fetch and push custom values to contacts and opportunities simultaneously, with a fully strategized pipeline flow.</p>
+          <div class="ads-highlight">
+            <div class="ads-highlight-title">&#9654; Ads &amp; Creative Production</div>
+            <p>Ran Google Ads and Meta Ads campaigns for North City Roofing — managing full campaign setup, audience targeting, and budget optimization. Created video and image ad creatives using AI-powered tools and API integrations, driving qualified roofing leads directly into the automated pipeline.</p>
+            <div class="ads-tags">
+              <span class="sk-tag sk-tag-m">Google Ads</span>
+              <span class="sk-tag sk-tag-p">Meta Ads</span>
+              <span class="sk-tag sk-tag-c">Video Ads</span>
+              <span class="sk-tag sk-tag-m">Image Creatives</span>
+              <span class="sk-tag sk-tag-p">AI Creative API</span>
+            </div>
+          </div>
+          <a href="https://northcityroofing.com/home-1905" target="_blank" class="proj-link">View Live Site &rarr;</a>
+        </div>
+        <div class="flow-steps">
+          <div class="flow-step"><span class="flow-step-num">STEP 01</span><div class="flow-step-text"><strong>Custom HTML Form</strong> — Built from scratch with validation, targeting high-intent roofing leads.</div></div>
+          <div class="flow-step"><span class="flow-step-num">STEP 02</span><div class="flow-step-text"><strong>Inbound Webhook</strong> — GHL automation receives form data via webhook trigger.</div></div>
+          <div class="flow-step"><span class="flow-step-num">STEP 03</span><div class="flow-step-text"><strong>Custom Value Mapping</strong> — Workflow fetches and populates custom field values to contacts.</div></div>
+          <div class="flow-step"><span class="flow-step-num">STEP 04</span><div class="flow-step-text"><strong>Opportunity Creation</strong> — Contacts auto-created as opportunities with enriched data.</div></div>
+          <div class="flow-step"><span class="flow-step-num">STEP 05</span><div class="flow-step-text"><strong>Pipeline Strategy</strong> — Designed stage progression, notifications, and follow-up sequences.</div></div>
+          <div class="flow-step"><span class="flow-step-num">STEP 06</span><div class="flow-step-text"><strong>Paid Ads &amp; Creatives</strong> — Google &amp; Meta Ads with AI-generated video and image ad creatives driving traffic into the funnel.</div></div>
+        </div>
+      </div>
+      <!-- 4-IMAGE SHOWCASE -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px;border-top:1px solid var(--line);padding-top:32px;">
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--p);">Website</div>
+          <div class="lb-thumb" data-caption="Website — Bay Area's most reliable roofing company">
+            <img src="./images/northc.png" alt="North City Roofing Website" style="width:100%;border:1px solid var(--line);display:block;object-fit:cover;object-position:top;height:140px;"/>
+          </div>
+          <div style="font-size:12px;color:var(--ink3);line-height:1.45;">Live site — Bay Area's most reliable roofing company.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--c);">Booking Form</div>
+          <div class="lb-thumb" data-caption="Booking Form — Multi-step: property type, service, date, contact details">
+            <img src="./images/form-nc.png" alt="Booking Form" style="width:100%;border:1px solid var(--line);display:block;object-fit:cover;object-position:top;height:140px;"/>
+          </div>
+          <div style="font-size:12px;color:var(--ink3);line-height:1.45;">Multi-step booking form — property type, service, date, contact details.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--m);">GHL Pipeline</div>
+          <div class="lb-thumb" data-caption="GHL Pipeline — Client Called → Booked → Quotes Sent → Inspection → Job Completed">
+            <img src="./images/pipeline-nc.png" alt="GHL Pipeline" style="width:100%;border:1px solid var(--line);display:block;object-fit:cover;object-position:top;height:140px;"/>
+          </div>
+          <div style="font-size:12px;color:var(--ink3);line-height:1.45;">Strategized pipeline: Client Called → Booked → Quotes Sent → Inspection → Job Completed.</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="font-family:var(--fm);font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--p);">Webhook Automations</div>
+          <div class="lb-thumb" data-caption="Webhook Automations — Form webhook → Create Contact → Create Opportunity → Booked">
+            <img src="./images/webhook-nc.png" alt="Webhook Automations" style="width:100%;border:1px solid var(--line);display:block;object-fit:cover;object-position:top;height:140px;"/>
+          </div>
+          <div style="font-size:12px;color:var(--ink3);line-height:1.45;">Published automations: Form webhook → Create Contact → Create Opportunity → "Booked".</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-sec fade-in">
+  <div class="container">
+    <div class="s-label">About Me</div>
+    <h2 class="sh">Returned Missionary.<br><span class="acc">Systems Builder.</span></h2>
+    <div class="about-grid">
+      <div>
+        <div class="mission-bar">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="gm" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#00c4b8"/><stop offset=".5" stop-color="#6b2aef"/><stop offset="1" stop-color="#d4006a"/></linearGradient></defs><path d="M20 4C11 4 4 11 4 20s7 16 16 16 16-7 16-16S29 4 20 4z" stroke="url(#gm)" stroke-width="2"/><path d="M14 20l5 5 8-10" stroke="url(#gm)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Faith-Driven Work Ethic</h3><p>I served a 2-year full-time mission for The Church of Jesus Christ of Latter-Day Saints — providing executive support, leadership assistance, scheduling, and coordination. That mission shapes how I serve clients today: with genuine care, commitment, and communication.</p></div>
+        </div>
+        <p style="font-size:14px;color:var(--ink2);line-height:1.75;margin-bottom:16px;">I studied full-stack web development (front-end and back-end engineering) and hold certifications in GoHighLevel and Meta Ads. I'm constantly exploring new AI tools, platforms, and automation strategies — including AI agents, the Appointwise platform, and complex webhook architectures.</p>
+        <div class="about-tags">
+          <span class="about-tag">GHL Certified</span><span class="about-tag">Meta &amp; Google Ads</span><span class="about-tag">Full-Stack Dev</span><span class="about-tag">AI Explorer</span><span class="about-tag">Claude Code</span><span class="about-tag">A2P Experience</span>
+        </div>
+      </div>
+      <div>
+        <div class="cert-list">
+          <div class="cert-item"><div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="cert-title">GoHighLevel Expert</div><div class="cert-sub">Snapshots · A2P · Sub-Accounts · Workflows</div></div></div>
+          <div class="cert-item"><div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="cert-title">Meta &amp; Google Ads</div><div class="cert-sub">Campaign Management · Lead Gen · Video &amp; Image Creatives</div></div></div>
+          <div class="cert-item"><div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="cert-title">Full-Stack Web Dev</div><div class="cert-sub">HTML · CSS · JS · Front-end &amp; Back-end</div></div></div>
+          <div class="cert-item"><div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="cert-title">AI Social Media Agent</div><div class="cert-sub">Claude Code · Blotato · Postiz · Fal.ai · Nanobanana</div></div></div>
+          <div class="cert-item"><div class="cert-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg></div><div><div class="cert-title">Webhook &amp; API Integration</div><div class="cert-sub">Inbound/Outbound Webhooks · REST · EmailJS</div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PORTFOLIO PREVIEW -->
+<div class="portfolio-sec fade-in">
+  <div class="container">
+    <div class="s-label">Portfolio</div>
+    <h2 class="sh">Recent <span class="acc">Work</span></h2>
+    <p class="sec-p">A selection of websites, funnels, and automation systems built for real clients across multiple industries.</p>
+    <div class="port-grid">
+      <div class="port-card">
+        <img src="./images/thumber.png" alt="Thumber Academy" class="port-thumb"/>
+        <div class="port-info"><div class="port-tags"><span class="port-tag">GHL</span><span class="port-tag">CSS</span><span class="port-tag">TypeForm</span><span class="port-tag">Zapier</span></div><div class="port-name">Thumber Academy</div><div class="port-ds">GHL website with lead capture, workflow automation, and inquiry management for a coaching academy.</div><a href="https://thumberacademy.com/" target="_blank" class="port-link">View Live &rarr;</a></div>
+      </div>
+      <div class="port-card">
+        <img src="./images/edigishark.png" alt="eDigishark" class="port-thumb"/>
+        <div class="port-info"><div class="port-tags"><span class="port-tag">GHL</span><span class="port-tag">AI Automation</span><span class="port-tag">Lead Generation</span></div><div class="port-name">eDigishark</div><div class="port-ds">Digital marketing agency specializing in AI-powered automation, smart lead generation systems, Meta Ads management, and high-converting sales funnels.</div><a href="https://edigishark.com/" target="_blank" class="port-link">View Preview &rarr;</a></div>
+      </div>
+      <div class="port-card">
+        <img src="./images/northc.png" alt="North City Roofing" class="port-thumb"/>
+        <div class="port-info"><div class="port-tags"><span class="port-tag">GHL</span><span class="port-tag">Webhook</span><span class="port-tag">Google Ads</span><span class="port-tag">Meta Ads</span></div><div class="port-name">North City Roofing</div><div class="port-ds">Complex inbound webhook system, custom HTML form, pipeline automation, plus Google &amp; Meta Ads with AI-generated video and image creatives.</div><a href="https://northcityroofing.com/home-1905" target="_blank" class="port-link">Live Site &rarr;</a></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:32px;"><a href="portfolio.html" class="btn-primary">View Full Portfolio &rarr;</a></div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-sec fade-in">
+  <div class="container">
+    <div class="cta-label">Let's Work Together</div>
+    <h2>Ready to <span class="acc">Automate</span><br>Your Growth?</h2>
+    <p>I build complete systems — from landing pages and funnels to AI workflows and CRM automation — that work 24/7.</p>
+    <a href="contact.html" class="btn-primary">Start a Project &rarr;</a>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-logo"><img src="./images/final-nb-logo.png" alt="NexSale"/></div>
+        <p class="f-tagline">GHL Expert · AI Automation · Web Developer · Meta &amp; Google Ads</p>
+        <div class="soc-row">
+          <a href="https://www.facebook.com/shuamndz1123/" target="_blank" class="soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/in/joshua-mendoza-461a23374/" target="_blank" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://wa.me/639696171479" target="_blank" class="soc" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+          <a href="https://webharvest-mendoza.github.io/joshuamendoza/" target="_blank" class="soc" aria-label="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="portfolio.html">Portfolio</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:shuakai15@gmail.com">shuakai15@gmail.com</a></li>
+          <li><a href="https://www.linkedin.com/in/joshua-mendoza-461a23374/" target="_blank">LinkedIn Account</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>JOSHUA MENDOZA &copy; 2026 &mdash; GHL EXPERT &amp; AI AUTOMATION</span>
+      <span>ANTIPOLO CITY, RIZAL, PHILIPPINES</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const canvas = document.getElementById('neural');
+const ctx = canvas.getContext('2d');
+function resize(){canvas.width=canvas.offsetWidth;canvas.height=canvas.offsetHeight;}
+resize();
+window.addEventListener('resize',resize);
+const nodes=[];
+for(let i=0;i<18;i++){nodes.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,vx:(Math.random()-0.5)*0.4,vy:(Math.random()-0.5)*0.4,r:Math.random()*3+2,hue:Math.random()>0.5?(Math.random()>0.5?'#00c4b8':'#6b2aef'):'#d4006a'});}
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(let i=0;i<nodes.length;i++){for(let j=i+1;j<nodes.length;j++){const dx=nodes[i].x-nodes[j].x,dy=nodes[i].y-nodes[j].y,dist=Math.sqrt(dx*dx+dy*dy);if(dist<120){ctx.beginPath();ctx.strokeStyle=`rgba(107,42,239,${(1-dist/120)*0.25})`;ctx.lineWidth=1;ctx.moveTo(nodes[i].x,nodes[i].y);ctx.lineTo(nodes[j].x,nodes[j].y);ctx.stroke();}}}nodes.forEach(n=>{ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);ctx.fillStyle=n.hue;ctx.shadowColor=n.hue;ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;n.x+=n.vx;n.y+=n.vy;if(n.x<0||n.x>canvas.width)n.vx*=-1;if(n.y<0||n.y>canvas.height)n.vy*=-1;});requestAnimationFrame(draw);}
+draw();
+const elecH=document.getElementById('elec-hero');
+if(elecH){const ehc=elecH.getContext('2d');function resizeElec(){elecH.width=elecH.offsetWidth||360;elecH.height=elecH.offsetHeight||360;}resizeElec();window.addEventListener('resize',resizeElec);const anchors=[[30,30],[180,10],[330,30],[350,180],[330,330],[180,350],[30,330],[10,180],[90,90],[270,90],[270,270],[90,270],[180,180]];function boltH(x1,y1,x2,y2,col){const pts=[[x1,y1]];for(let i=1;i<7;i++){const t=i/7;pts.push([x1+(x2-x1)*t+(Math.random()-.5)*30,y1+(y2-y1)*t+(Math.random()-.5)*30]);}pts.push([x2,y2]);ehc.beginPath();ehc.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)ehc.lineTo(pts[i][0],pts[i][1]);ehc.strokeStyle=col;ehc.lineWidth=1;ehc.shadowColor=col;ehc.shadowBlur=8;ehc.stroke();ehc.shadowBlur=0;}function drawElecH(){ehc.clearRect(0,0,elecH.width,elecH.height);if(Math.random()<0.3){const a=anchors[Math.floor(Math.random()*anchors.length)];const b=anchors[Math.floor(Math.random()*anchors.length)];const cols=['rgba(0,196,184,0.7)','rgba(107,42,239,0.6)','rgba(212,0,106,0.6)'];boltH(a[0],a[1],b[0],b[1],cols[Math.floor(Math.random()*cols.length)]);}requestAnimationFrame(drawElecH);}drawElecH();}
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('vis')),{threshold:0.06});
+document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+</script>
+
+<div id="lb-overlay" class="lb-overlay" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-box">
+    <button class="lb-close" aria-label="Close lightbox">✕</button>
+    <button class="lb-nav prev" aria-label="Previous image">&#8249;</button>
+    <img class="lb-img" src="" alt=""/>
+    <button class="lb-nav next" aria-label="Next image">&#8250;</button>
+    <div class="lb-caption"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var images=[],current=0;
+  var overlay=document.getElementById('lb-overlay');
+  var lbImg=overlay.querySelector('.lb-img');
+  var lbCap=overlay.querySelector('.lb-caption');
+  var lbClose=overlay.querySelector('.lb-close');
+  var lbPrev=overlay.querySelector('.lb-nav.prev');
+  var lbNext=overlay.querySelector('.lb-nav.next');
+  function open(idx){current=idx;lbImg.src=images[current].src;lbCap.textContent=images[current].caption;overlay.classList.add('open');document.body.style.overflow='hidden';updateNav();}
+  function close(){overlay.classList.remove('open');setTimeout(function(){document.body.style.overflow='';},400);}
+  function go(dir){current=(current+dir+images.length)%images.length;lbImg.style.opacity='0';lbImg.style.transform='scale(0.94) translateX('+(dir>0?'20px':'-20px')+')';lbImg.style.transition='opacity 0.18s,transform 0.18s';setTimeout(function(){lbImg.src=images[current].src;lbCap.textContent=images[current].caption;lbImg.style.opacity='1';lbImg.style.transform='scale(1) translateX(0)';},180);updateNav();}
+  function updateNav(){var show=images.length>1;lbPrev.style.display=show?'flex':'none';lbNext.style.display=show?'flex':'none';}
+  lbClose.addEventListener('click',close);
+  lbPrev.addEventListener('click',function(){go(-1);});
+  lbNext.addEventListener('click',function(){go(1);});
+  overlay.addEventListener('click',function(e){if(e.target===overlay)close();});
+  document.addEventListener('keydown',function(e){if(!overlay.classList.contains('open'))return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1);});
+  document.querySelectorAll('.lb-thumb').forEach(function(el,i){var img=el.querySelector('img');var caption=el.dataset.caption||(img?img.alt:'')||'';if(img){images.push({src:img.src,caption:caption});}el.addEventListener('click',function(){open(i);});});
+  updateNav();
+})();
+</script>
+</body>
+</html>

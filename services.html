@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Services — Joshua Mendoza</title>
+<link rel="icon" href="./images/favicon.png" type="image/jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<style>
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/EPIPQ3sZyEaTD9AXWXpNatRNYA.woff2");font-weight:700;font-display:swap;}
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/p1xtRpMnQqT49E3ruloagNZA.woff2");font-weight:500;font-display:swap;}
+@font-face{font-family:"Clash Display";src:url("https://framerusercontent.com/assets/GCNg0zn2SGY4j9o7EOyAXQwNPds.woff2");font-weight:400;font-display:swap;}
+:root{--c:#00c4b8;--m:#d4006a;--p:#6b2aef;--grad:linear-gradient(135deg,var(--c) 0%,var(--p) 50%,var(--m) 100%);--bg:#f5f5f7;--surface:#ffffff;--surface2:#f0f0f5;--ink:#111118;--ink2:#444455;--ink3:#888899;--line:#e2e2ea;--fh:'Clash Display',sans-serif;--fb:'Space Grotesk',sans-serif;--fm:'JetBrains Mono',monospace;--max:1200px;}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:var(--fb);background:var(--bg);color:var(--ink);overflow-x:hidden;}
+.container{max-width:var(--max);margin:0 auto;width:100%;padding:0 48px;}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(255,255,255,0.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);height:68px;}
+.nav-inner{max-width:var(--max);margin:0 auto;padding:0 48px;display:flex;align-items:center;justify-content:space-between;height:68px;}
+.logo-wrap img{height:150px;width:auto;object-fit:contain;display:block;}
+nav ul{list-style:none;display:flex;}
+nav ul li a{display:flex;align-items:center;padding:0 14px;height:68px;color:var(--ink2);text-decoration:none;font-family:var(--fm);font-size:12px;font-weight:500;letter-spacing:0.03em;transition:color 0.2s;}
+nav ul li a:hover,nav ul li a.active{color:var(--p);}
+.nav-cta{display:inline-flex;align-items:center;gap:8px;padding:10px 22px;background:var(--grad);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;text-decoration:none;position:relative;overflow:hidden;}
+.nav-cta::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);}
+.nav-cta:hover::after{left:150%;transition:left 0.55s ease;}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--grad);color:#fff;font-family:var(--fb);font-size:15px;font-weight:600;text-decoration:none;border:none;cursor:pointer;position:relative;overflow:hidden;}
+.btn-primary::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,0.35),transparent);transform:skewX(-20deg);}
+.btn-primary:hover{opacity:0.92;transform:translateY(-1px);}
+.btn-primary:hover::after{left:150%;transition:left 0.55s;}
+.btn-ghost{display:inline-flex;align-items:center;gap:8px;padding:12px 28px;background:transparent;border:1.5px solid var(--line);color:var(--ink2);font-family:var(--fb);font-size:15px;font-weight:500;text-decoration:none;cursor:pointer;transition:all 0.2s;}
+.btn-ghost:hover{border-color:var(--p);color:var(--p);}
+.page-header{background:var(--surface);border-bottom:1px solid var(--line);padding:120px 0 60px;position:relative;overflow:hidden;}
+.page-header::before{content:'';position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:60px 60px;opacity:0.5;}
+.page-header-inner{max-width:var(--max);margin:0 auto;padding:0 48px;position:relative;z-index:1;}
+.s-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;margin-bottom:14px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:flex;align-items:center;gap:10px;}
+.s-label::before{content:'';display:block;width:18px;height:2px;background:var(--grad);}
+h1.ph{font-family:var(--fh);font-weight:700;font-size:clamp(54px,7vw,88px);text-transform:uppercase;letter-spacing:-0.03em;line-height:1.0;color:var(--ink);margin-bottom:16px;}
+h1.ph .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.ph-sub{font-family:var(--fm);font-size:14px;color:var(--ink3);line-height:1.7;max-width:560px;}
+.ticker{border-bottom:1px solid var(--line);padding:12px 0;overflow:hidden;background:var(--bg);}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 30s linear infinite;}
+.ticker-inner span{font-family:var(--fm);font-size:12px;color:var(--ink3);padding:0 24px;border-right:1px solid var(--line);letter-spacing:0.1em;text-transform:uppercase;}
+.ticker-inner span.hl{font-weight:700;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+@keyframes tick{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+.stats-strip{background:var(--surface);border-bottom:1px solid var(--line);}
+.stats-inner{max-width:var(--max);margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);}
+.stat-cell{padding:28px 24px;text-align:center;border-right:1px solid var(--line);}
+.stat-cell:last-child{border-right:none;}
+.stat-n{font-family:var(--fh);font-size:40px;font-weight:700;letter-spacing:-0.02em;line-height:1;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.stat-l{font-family:var(--fm);font-size:11px;color:var(--ink3);margin-top:4px;letter-spacing:0.08em;text-transform:uppercase;}
+.svc-section{padding:72px 0;border-bottom:1px solid var(--line);}
+.svc-section-alt{background:var(--surface);}
+.svc-section-def{background:var(--bg);}
+h2.sh{font-family:var(--fh);font-weight:700;font-size:clamp(32px,4vw,52px);text-transform:uppercase;letter-spacing:-0.02em;line-height:1.0;color:var(--ink);margin-bottom:10px;}
+h2.sh .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.svc-card{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);background:var(--surface);margin-bottom:1px;position:relative;overflow:hidden;transition:background 0.2s;}
+.svc-card:hover{background:var(--bg);}
+.svc-card::before{content:'';position:absolute;top:0;left:0;bottom:0;width:3px;background:var(--grad);transform:scaleY(0);transform-origin:top;transition:transform 0.35s;}
+.svc-card:hover::before{transform:scaleY(1);}
+.svc-card-left{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid var(--line);}
+.svc-card-num{font-family:var(--fm);font-size:11px;color:var(--ink3);letter-spacing:0.14em;text-transform:uppercase;margin-bottom:12px;}
+.svc-card-title{font-family:var(--fh);font-size:clamp(22px,2.2vw,30px);font-weight:700;text-transform:uppercase;line-height:1.05;margin-bottom:12px;color:var(--ink);}
+.svc-card-title .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.svc-card-desc{font-size:14px;color:var(--ink2);line-height:1.7;margin-bottom:20px;}
+.svc-tags{display:flex;flex-wrap:wrap;gap:6px;}
+.svc-tag{font-family:var(--fm);font-size:10px;padding:3px 9px;border:1px solid;letter-spacing:0.06em;text-transform:uppercase;}
+.svc-tag-c{color:var(--c);border-color:rgba(0,196,184,0.35);}
+.svc-tag-p{color:var(--p);border-color:rgba(107,42,239,0.3);}
+.svc-tag-m{color:var(--m);border-color:rgba(212,0,106,0.3);}
+.svc-card-right{padding:40px 36px;display:flex;flex-direction:column;justify-content:center;}
+.svc-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.svc-list li{display:flex;align-items:flex-start;gap:10px;font-size:13px;color:var(--ink2);line-height:1.6;}
+.svc-list li::before{content:'';display:block;width:6px;height:6px;border-radius:50%;background:var(--grad);margin-top:6px;flex-shrink:0;}
+.svc-icon-wrap{width:72px;height:72px;background:var(--grad);display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.svc-icon-wrap svg{width:32px;height:32px;color:#fff;}
+.cta-sec{padding:100px 0;text-align:center;background:var(--surface);border-top:1px solid var(--line);}
+.cta-label{font-family:var(--fm);font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:20px;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-label::before,.cta-label::after{content:'';display:block;width:20px;height:2px;background:var(--grad);}
+.cta-sec h2{font-family:var(--fh);font-size:clamp(40px,5.5vw,68px);font-weight:700;text-transform:uppercase;letter-spacing:-0.02em;line-height:1.0;color:var(--ink);margin-bottom:16px;}
+.cta-sec h2 .acc{background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cta-sec p{font-family:var(--fm);font-size:15px;color:var(--ink3);max-width:480px;margin:0 auto 32px;line-height:1.65;}
+.cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+footer{background:var(--ink);padding:56px 0 28px;}
+.footer-inner{max-width:var(--max);margin:0 auto;padding:0 48px;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:36px;}
+.f-logo img{height:70px;width:auto;display:block;filter:brightness(0) invert(1);opacity:0.75;}
+.f-tagline{font-size:13px;color:rgba(255,255,255,0.45);line-height:1.7;max-width:260px;margin-bottom:14px;}
+.soc-row{display:flex;gap:8px;}
+.soc{width:32px;height:32px;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);text-decoration:none;transition:border-color 0.2s,color 0.2s;flex-shrink:0;}
+.soc:hover{border-color:var(--c);color:var(--c);}
+.soc svg{width:14px;height:14px;}
+footer h4{font-family:var(--fm);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:14px;}
+footer ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+footer ul a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:13px;transition:color 0.2s;}
+footer ul a:hover{color:#fff;}
+.f-bottom{border-top:1px solid rgba(255,255,255,0.1);padding-top:18px;display:flex;justify-content:space-between;align-items:center;font-family:var(--fm);font-size:11px;color:rgba(255,255,255,0.3);letter-spacing:0.06em;}
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity 0.5s ease,transform 0.5s ease;}
+.fade-in.vis{opacity:1;transform:none;}
+@media(max-width:1100px){.nav-inner,.page-header-inner,.container,.footer-inner{padding:0 24px;}.svc-card{grid-template-columns:1fr;}.svc-card-left{border-right:none;border-bottom:1px solid var(--line);}.stats-inner{grid-template-columns:1fr 1fr;}.footer-top{grid-template-columns:1fr 1fr;}}
+@media(max-width:768px){nav ul{display:none;}.nav-inner{padding:0 16px;}.footer-top{grid-template-columns:1fr;}.f-bottom{flex-direction:column;gap:10px;}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-inner">
+    <div class="logo-wrap"><img src="./images/final-nb-logo.png" alt="NexSale"/></div>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="portfolio.html">Portfolio</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <a href="contact.html" class="nav-cta">Hire Me &rarr;</a>
+  </div>
+</nav>
+
+<div class="page-header fade-in">
+  <div class="page-header-inner">
+    <div class="s-label">What I Offer</div>
+    <h1 class="ph">Services &amp; <span class="acc">Expertise</span></h1>
+    <p class="ph-sub">Full-stack automation specialist combining web development, AI systems, digital marketing, and CRM automation to build complete revenue engines for businesses.</p>
+  </div>
+</div>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span>GoHighLevel</span><span class="hl">&rarr; AI Automation</span>
+    <span>Meta &amp; Google Ads</span><span class="hl">&rarr; Zapier &amp; Make</span>
+    <span>Web Development</span><span class="hl">&rarr; Webhooks &amp; APIs</span>
+    <span>Funnels</span><span class="hl">&rarr; CRM Systems</span>
+    <span>SEO</span><span class="hl">&rarr; Social Media AI Agent</span>
+    <span>GoHighLevel</span><span class="hl">&rarr; AI Automation</span>
+    <span>Meta &amp; Google Ads</span><span class="hl">&rarr; Zapier &amp; Make</span>
+    <span>Web Development</span><span class="hl">&rarr; Webhooks &amp; APIs</span>
+    <span>Funnels</span><span class="hl">&rarr; CRM Systems</span>
+    <span>SEO</span><span class="hl">&rarr; Social Media AI Agent</span>
+  </div>
+</div>
+
+<div class="stats-strip fade-in">
+  <div class="stats-inner">
+    <div class="stat-cell"><div class="stat-n">3+</div><div class="stat-l">Years Experience</div></div>
+    <div class="stat-cell"><div class="stat-n">10+</div><div class="stat-l">Service Areas</div></div>
+    <div class="stat-cell"><div class="stat-n">30+</div><div class="stat-l">Projects Completed</div></div>
+    <div class="stat-cell"><div class="stat-n">24/7</div><div class="stat-l">Systems I Build</div></div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-alt fade-in">
+  <div class="container">
+    <div class="s-label">01 — Development</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><path d="M4 8h24M4 8v16a2 2 0 0 0 2 2h20a2 2 0 0 0 2-2V8M4 8l4-4h16l4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 16l-3 3 3 3M20 16l3 3-3 3M16 14l-2 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="svc-card-num">01 / DEVELOPMENT</div>
+        <div class="svc-card-title">Website Development<br>&amp; <span class="acc">Customization</span></div>
+        <div class="svc-card-desc">I build high-converting websites from scratch using GoHighLevel, custom HTML/CSS/JS, WordPress, Duda, and Framer — optimized for lead capture and conversion.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-p">GoHighLevel</span><span class="svc-tag svc-tag-c">HTML / CSS / JS</span><span class="svc-tag svc-tag-m">WordPress</span><span class="svc-tag svc-tag-p">Framer</span><span class="svc-tag svc-tag-c">GitHub</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>GoHighLevel (GHL) website builds and full customization</li><li>WordPress website development</li><li>Duda and Framer website builder support</li><li>Custom HTML, CSS, and JavaScript websites from scratch</li><li>GitHub and VS Code for clean, organized development</li><li>Mobile-responsive, SEO-ready page structure</li><li>Landing pages and sales funnels optimized for conversions</li><li>Multi-step booking forms with custom validation</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-def fade-in">
+  <div class="container">
+    <div class="s-label">02 — Automation</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="4" stroke="currentColor" stroke-width="2"/><path d="M16 4v4M16 24v4M4 16h4M24 16h4M7.5 7.5l2.8 2.8M21.7 21.7l2.8 2.8M21.7 10.3l2.8-2.8M7.5 24.5l2.8-2.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="svc-card-num">02 / AUTOMATION</div>
+        <div class="svc-card-title">Automations &amp;<br><span class="acc">CRM Systems</span></div>
+        <div class="svc-card-desc">I build intelligent automation workflows that handle lead capture, follow-up, appointment booking, and pipeline management — 24/7 without manual work.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-p">GHL Workflows</span><span class="svc-tag svc-tag-c">AI Chat</span><span class="svc-tag svc-tag-m">Elfsight</span><span class="svc-tag svc-tag-p">EmailJS</span><span class="svc-tag svc-tag-c">Appointwise</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>GoHighLevel workflow, pipeline, and opportunity setup</li><li>Automation troubleshooting and optimization</li><li>Forms, triggers, and CRM configuration</li><li>AI chat and Elfsight widget integration</li><li>JavaScript automations using EmailJS for email and SMS</li><li>Lead management and opportunity tracking in CRM</li><li>Workflow automation and trigger configuration</li><li>Tagging systems for lead segmentation</li><li>AI chatbot setup via Appointwise platform</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-alt fade-in">
+  <div class="container">
+    <div class="s-label">03 — Integrations</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><path d="M6 16h6M20 16h6M12 16a4 4 0 0 1 8 0M12 16a4 4 0 0 0 8 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="6" cy="16" r="2" stroke="currentColor" stroke-width="2"/><circle cx="26" cy="16" r="2" stroke="currentColor" stroke-width="2"/><path d="M16 6v6M16 20v6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="6" r="2" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="26" r="2" stroke="currentColor" stroke-width="2"/></svg></div>
+        <div class="svc-card-num">03 / INTEGRATIONS</div>
+        <div class="svc-card-title">Integrations<br>&amp; <span class="acc">APIs</span></div>
+        <div class="svc-card-desc">I connect platforms, build webhook pipelines, and create custom API integrations so your tools all work together seamlessly without manual data transfer.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-c">Zapier</span><span class="svc-tag svc-tag-p">Make</span><span class="svc-tag svc-tag-m">Webhooks</span><span class="svc-tag svc-tag-c">n8n</span><span class="svc-tag svc-tag-p">REST APIs</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>Zapier integrations and Make (formerly Integromat)</li><li>Inbound and outbound webhook systems</li><li>Custom inbound webhook data mapping to GHL contacts</li><li>Automatic opportunity and contact creation via webhooks</li><li>Third-party tool integrations and system connections</li><li>n8n workflow automation</li><li>REST API integrations (EmailJS, Google, Anthropic, custom APIs)</li><li>GHL sub-account onboarding with snapshot deployment</li><li>A2P 10DLC registration and compliance</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-def fade-in">
+  <div class="container">
+    <div class="s-label">04 — Paid Advertising</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><path d="M4 24L12 12l6 6 4-8 6 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 8h4M28 8v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="svc-card-num">04 / PAID ADS</div>
+        <div class="svc-card-title">Google, Facebook &amp;<br><span class="acc">Instagram Ads</span></div>
+        <div class="svc-card-desc">I manage Google, Meta Ads campaigns end-to-end — from creative strategy and audience targeting to funnel integration and performance reporting. I also create video and image ad creatives using AI-powered tools and API integrations.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-m">Google Ads</span><span class="svc-tag svc-tag-p">Meta Ads</span><span class="svc-tag svc-tag-c">Video Ads</span><span class="svc-tag svc-tag-m">Image Creatives</span><span class="svc-tag svc-tag-p">AI Creative API</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>Google Ads campaign setup, management, and optimization</li><li>Facebook and Instagram Ads campaign management</li><li>AI-generated video ad creatives using API integrations (Fal.ai, Nanobanana)</li><li>AI-generated image ad creatives for social and display</li><li>Audience targeting, testing, and campaign optimization</li><li>Budget allocation and campaign structure planning</li><li>Performance monitoring and ad optimization</li><li>Ad performance reporting and campaign analysis</li><li>Integration of Meta Pixel and Dataset ID for conversion tracking</li><li>Retargeting campaigns and lookalike audience setup</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-alt fade-in">
+  <div class="container">
+    <div class="s-label">05 — Content</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><rect x="4" y="6" width="24" height="20" rx="2" stroke="currentColor" stroke-width="2"/><path d="M10 13h12M10 17h8M10 21h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M10 9h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="svc-card-num">05 / CONTENT</div>
+        <div class="svc-card-title">Content Creation<br>&amp; <span class="acc">Design</span></div>
+        <div class="svc-card-desc">I create scroll-stopping social media content, video edits, and branded visuals using CapCut, Canva, and AI tools — consistent, on-brand, and conversion-focused.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-c">CapCut</span><span class="svc-tag svc-tag-p">Canva</span><span class="svc-tag svc-tag-m">PicsArt</span><span class="svc-tag svc-tag-c">Photoshop</span><span class="svc-tag svc-tag-p">PixelLab</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>CapCut video editing for short-form videos, reels, and social media</li><li>Canva design for social posts, stories, ads, and presentations</li><li>Photo editing using Photoshop, PicsArt, and PixelLab</li><li>Daily social media content creation and scheduling</li><li>Strong eye for visual design and brand consistency</li><li>AI-generated imagery for ads and landing pages (Fal.ai, Nanobanana)</li><li>Social media automation and content generation via Claude AI</li><li>Thumbnail and banner design for YouTube and social platforms</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-def fade-in">
+  <div class="container">
+    <div class="s-label">06 — SEO</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="8" stroke="currentColor" stroke-width="2"/><path d="M20 20l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M11 11h6M11 14h6M11 17h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="svc-card-num">06 / SEO</div>
+        <div class="svc-card-title">Rank &amp; Rent /<br><span class="acc">SEO Support</span></div>
+        <div class="svc-card-desc">I build SEO-optimized lead gen properties and rank-and-rent sites that drive organic traffic and generate passive leads through technical SEO and on-page optimization.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-m">Rank &amp; Rent</span><span class="svc-tag svc-tag-p">On-Page SEO</span><span class="svc-tag svc-tag-c">Local SEO</span><span class="svc-tag svc-tag-m">Technical SEO</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>Website audits for rank-and-rent projects</li><li>Basic on-page SEO checks and implementation</li><li>Meta title and meta description optimization</li><li>Conversion-focused page improvements</li><li>Local SEO setup for service-area businesses</li><li>Google Business Profile optimization</li><li>Keyword research and content structure planning</li><li>Lead generation property builds for rank-and-rent income</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-alt fade-in">
+  <div class="container">
+    <div class="s-label">07 — Operations</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><path d="M4 10a2 2 0 0 1 2-2h20a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10z" stroke="currentColor" stroke-width="2"/><path d="M4 10l12 8 12-8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div class="svc-card-num">07 / OPERATIONS</div>
+        <div class="svc-card-title">Communication<br>&amp; <span class="acc">Operations</span></div>
+        <div class="svc-card-desc">I provide reliable executive support, clear professional communication, and efficient project coordination — skills built over 2 years of full-time mission service.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-c">ClickUp</span><span class="svc-tag svc-tag-p">Slack</span><span class="svc-tag svc-tag-m">Loom</span><span class="svc-tag svc-tag-c">Google Workspace</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>Inbound and outbound calling support</li><li>Clear, professional English communication</li><li>Basic Spanish communication skills</li><li>ClickUp for project organization and task management</li><li>Microsoft Word, Excel, and PowerPoint</li><li>Google Docs and Google Sheets</li><li>Slack, Discord, Loom, Trello, Zoom, Google Meet</li><li>Organized, detail-oriented, and deadline-driven work ethic</li><li>Executive assistance and scheduling coordination</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<div class="svc-section svc-section-def fade-in">
+  <div class="container">
+    <div class="s-label">08 — AI Agent</div>
+    <div class="svc-card">
+      <div class="svc-card-left">
+        <div class="svc-icon-wrap"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="10" r="4" stroke="currentColor" stroke-width="2"/><path d="M8 28v-2a8 8 0 0 1 16 0v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M22 14l4-2M10 14l-4-2M16 14v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <div class="svc-card-num">08 / AI AGENT</div>
+        <div class="svc-card-title">Social Media<br><span class="acc">AI Agent</span></div>
+        <div class="svc-card-desc">I built an autonomous social media agent using Claude Code in VS Code — a system that researches, generates content, creates visuals, and publishes to every major platform in 1 click. No manual work. Just results.</div>
+        <div class="svc-tags"><span class="svc-tag svc-tag-p">Claude Code</span><span class="svc-tag svc-tag-c">Blotato</span><span class="svc-tag svc-tag-m">Postiz</span><span class="svc-tag svc-tag-p">Genspark</span><span class="svc-tag svc-tag-c">Fal.ai</span><span class="svc-tag svc-tag-m">Nanobanana</span></div>
+      </div>
+      <div class="svc-card-right"><ul class="svc-list"><li>Claude Code agentic build in VS Code — fully autonomous workflow</li><li>Deep research via Genspark and Gemini for trending topic discovery</li><li>Anthropic API for AI-written, platform-optimized post copy</li><li>Fal.ai and Nanobanana for AI-generated images and video creatives</li><li>Blotato and Postiz for 1-click multi-platform publishing</li><li>Publishes to Facebook, Instagram, LinkedIn, TikTok, X, YouTube, and more</li><li>Zero manual writing or scheduling — fully automated pipeline</li><li>Deployable for client brands for consistent daily posting</li></ul></div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-sec fade-in">
+  <div class="container">
+    <div class="cta-label">Ready to Start?</div>
+    <h2>Let's Build a System<br>That Works <span class="acc">24/7</span></h2>
+    <p>I build complete automation systems — from landing pages and funnels to AI workflows and CRM pipelines. Let's talk about your project.</p>
+    <div class="cta-btns">
+      <a href="contact.html" class="btn-primary">Book a Free Call &rarr;</a>
+      <a href="portfolio.html" class="btn-ghost">View My Work</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="f-brand">
+        <div class="f-logo"><img src="./images/final-nb-logo.png" alt="NexSale"/></div>
+        <p class="f-tagline">GHL Expert · AI Automation · Web Developer · Meta &amp; Google Ads</p>
+        <div class="soc-row">
+          <a href="https://www.facebook.com/shuamndz1123/" target="_blank" class="soc" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+          <a href="https://www.linkedin.com/in/joshua-mendoza-461a23374/" target="_blank" class="soc" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="https://wa.me/639696171479" target="_blank" class="soc" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg></a>
+          <a href="https://webharvest-mendoza.github.io/joshuamendoza/" target="_blank" class="soc" aria-label="Website"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></a>
+        </div>
+      </div>
+      <div><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="portfolio.html">Portfolio</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:shuakai15@gmail.com">shuakai15@gmail.com</a></li><li><a href="https://www.linkedin.com/in/joshua-mendoza-461a23374/" target="_blank">LinkedIn Account</a></li></ul></div>
+    </div>
+    <div class="f-bottom">
+      <span>JOSHUA MENDOZA &copy; 2026 &mdash; GHL EXPERT &amp; AI AUTOMATION</span>
+      <span>ANTIPOLO CITY, RIZAL, PHILIPPINES</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('vis');});},{threshold:0.06});
+document.querySelectorAll('.fade-in').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
